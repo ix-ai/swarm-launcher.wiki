@@ -1,4 +1,5 @@
 Welcome to the swarm-launcher wiki!
 
-|--------------------------------|
-|[Networking](networking) |
+| **Wiki Categories** |
+|:------------------------------:|
+|[Networking](networking)|
