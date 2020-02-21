@@ -4,7 +4,9 @@ There are currently three ways of configuring the network of a container launche
 * [LAUNCH_EXT_NETWORKS](#launch_ext_networks)
 * [LAUNCH_NETWORKS](#launch_networks)
 
-**WARNING** The container started by swarm-launcher does **not** run as a [docker service](https://docs.docker.com/engine/reference/commandline/service/), but as a stand-alone container. Make sure you read the [docker documentation on overlay networks](https://docs.docker.com/network/overlay/#operations-for-standalone-containers-on-overlay-networks). As of this moment, the only way I know of to publish a port on all docker swarm nodes, is with a docker swarm service. So, if you need this, you will need to use a service that proxies all requests to the standalone container (like [haproxy](https://hub.docker.com/_/haproxy)).
+# Ingress network
+
+The container started by swarm-launcher does **not** run as a [docker service](https://docs.docker.com/engine/reference/commandline/service/), but as a stand-alone container. Because the [ingress](https://docs.docker.com/engine/swarm/ingress/) network is not [attachable](https://docs.docker.com/network/overlay/#customize-the-default-ingress-network), the only way for a published port to be opened on all nodes is with a proxy service deployed in swarm (for example: [haproxy](https://hub.docker.com/_/haproxy), [traefik](https://docs.traefik.io/)), connected to the same overlay network as the container.
 
 # LAUNCH_HOST_NETWORK
 
