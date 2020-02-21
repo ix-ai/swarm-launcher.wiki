@@ -4,6 +4,8 @@ There are currently three ways of configuring the network of a container launche
 * [LAUNCH_EXT_NETWORKS](#launch_ext_networks)
 * [LAUNCH_NETWORKS](#launch_networks)
 
+**WARNING** The container started by swarm-launcher does **not** run as a [docker service](https://docs.docker.com/engine/reference/commandline/service/), but as a stand-alone container. Make sure you read the [docker documentation on overlay networks](https://docs.docker.com/network/overlay/#operations-for-standalone-containers-on-overlay-networks).
+
 # LAUNCH_HOST_NETWORK
 
 If the option `LAUNCH_HOST_NETWORK` is set, the following other options are ignored:
